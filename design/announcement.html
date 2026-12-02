@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--tq:#14b8a6;--tq-d:#0b6e68;--tq-dd:#06403d;--tq-l:#a7f3e9;--cream:#f4fbfa;}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{width:1080px;height:1350px;font-family:'Cairo',sans-serif;background:var(--tq-dd);overflow:hidden}
+  .card{position:relative;width:100%;height:100%;overflow:hidden}
+  .photo{position:absolute;inset:0 0 auto 0;height:720px;background:url(bg.jpg) center 35%/cover}
+  .photo::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(6,64,61,.35) 0%,rgba(6,64,61,.15) 40%,rgba(6,64,61,.95) 92%,var(--tq-dd) 100%);
+    mix-blend-mode:normal}
+  .tint{position:absolute;inset:0 0 auto 0;height:720px;background:var(--tq);mix-blend-mode:color;opacity:.55}
+  .brand{position:absolute;top:56px;right:64px;display:flex;align-items:center;gap:18px;color:#fff}
+  .logo{width:74px;height:74px;border-radius:50%;border:3px solid var(--tq-l);display:grid;place-items:center;
+    background:rgba(255,255,255,.12);backdrop-filter:blur(6px);font-weight:900;font-size:36px;color:var(--tq-l)}
+  .brand .n{font-weight:900;font-size:38px;line-height:1.1}
+  .brand .s{font-weight:600;font-size:18px;opacity:.85;letter-spacing:.5px}
+  .tag{position:absolute;top:70px;left:64px;padding:10px 30px;border-radius:40px;background:var(--tq);
+    color:#fff;font-weight:800;font-size:26px}
+  .content{position:absolute;inset:auto 0 0 0;padding:0 80px 90px;color:#fff;text-align:center}
+  .clock{width:230px;height:230px;margin:0 auto 34px;border-radius:50%;background:var(--cream);
+    border:10px solid var(--tq);box-shadow:0 0 0 14px rgba(20,184,166,.25);display:grid;place-items:center;position:relative}
+  .clock .t{font-weight:900;font-size:78px;color:var(--tq-dd);line-height:1;direction:ltr}
+  .clock .u{position:absolute;bottom:34px;font-weight:800;font-size:22px;color:var(--tq-d)}
+  h1{font-weight:900;font-size:66px;line-height:1.25;margin-bottom:22px}
+  h1 span{color:var(--tq-l)}
+  p{font-weight:600;font-size:32px;line-height:1.75;color:#d9f5f1;max-width:880px;margin:0 auto}
+  p b{color:#fff;font-weight:800}
+  .line{width:120px;height:6px;border-radius:6px;background:var(--tq);margin:38px auto 26px}
+  .thanks{font-weight:800;font-size:30px;color:var(--tq-l)}
+  .dots{position:absolute;bottom:0;left:0;right:0;height:14px;background:var(--tq)}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="photo"></div><div class="tint"></div>
+  <div class="brand">
+    <div class="logo">ن</div>
+    <div><div class="n">نور النبراس</div><div class="s">NOOR AL-NIBRAS</div></div>
+  </div>
+  <div class="tag">إعلان</div>
+
+  <div class="content">
+    <div class="clock"><div class="t">12:00</div><div class="u">ظهراً</div></div>
+    <h1>إيقاف استلام الطلبات<br><span>اليوم الساعة 12</span></h1>
+    <p>تُعلن شركة <b>نور النبراس</b> لعملائها الكرام عن إيقاف استلام الطلبات اليوم ابتداءً من الساعة <b>12 ظهراً</b>، وذلك لغرض <b>الترفيه عن موظفيها</b> تقديراً لجهودهم المتواصلة.</p>
+    <div class="line"></div>
+    <div class="thanks">شكراً لتفهّمكم 🤍</div>
+  </div>
+  <div class="dots"></div>
+</div>
+</body>
+</html>

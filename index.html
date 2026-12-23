@@ -16,7 +16,7 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;curs
 .y{background:var(--hit);color:#1c0b10}[hidden]{display:none!important}
 .wrap{max-width:760px;margin:auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}[type=range]{padding:0;border:0;background:none;accent-color:#ffdf3d;min-height:34px;width:100%}#tv{text-align:start}.scr{aspect-ratio:16/9;background:#000;border:5px solid #1c0b10;border-radius:14px;overflow:hidden}.scr iframe{display:block;width:100%;height:100%;pointer-events:none}.free .scr iframe{pointer-events:auto}#tap{width:100%;margin-top:8px}#vnote:empty{display:none}#vnote{font-weight:700;margin:8px 0}#ctl{margin-top:10px}#ctl .row{margin:0;flex-wrap:nowrap;gap:6px}#ctl button{padding:8px 10px}#ctl .g{flex:1 1 70px}.mini{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700}.mini label{flex:1}.mini button{min-height:40px;padding:4px 10px;font-size:14px}.vid .stage .wrap{max-width:1240px}.vid .stage{padding-bottom:18px}.vid #say{font-size:clamp(28px,7vw,42px)}.vid #sub{margin-bottom:10px}.vid #buzz{width:min(44vw,220px);font-size:clamp(30px,8vw,44px);margin-top:10px}.vid #buzz.num{font-size:80px}#play{margin-top:10px}@media(min-width:760px){.vid #play{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:center}}.stage:fullscreen{overflow:auto;background:var(--bg)}.stage:fullscreen .wrap{max-width:min(1600px,calc((100vh - 190px)*16/9 + 300px))}
+body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}[type=range]{padding:0;border:0;background:none;accent-color:#ffdf3d;min-height:34px;width:100%}#tv{text-align:start}.scr{aspect-ratio:16/9;background:#000;border:5px solid #1c0b10;border-radius:14px;overflow:hidden}.scr iframe{display:block;width:100%;height:100%}#tap{width:100%;margin-top:8px}#vnote:empty{display:none}#adtip{margin:6px 0 0;font-size:14px;font-weight:700}#vnote{font-weight:700;margin:8px 0}#ctl{margin-top:10px}#ctl .row{margin:0;flex-wrap:nowrap;gap:6px}#ctl button{padding:8px 10px}#ctl .g{flex:1 1 70px}.mini{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700}.mini label{flex:1}.mini button{min-height:40px;padding:4px 10px;font-size:14px}.vid .stage .wrap{max-width:1240px}.vid .stage{padding-bottom:18px}.vid #say{font-size:clamp(28px,7vw,42px)}.vid #sub{margin-bottom:10px}.vid #buzz{width:min(44vw,220px);font-size:clamp(30px,8vw,44px);margin-top:10px}.vid #buzz.num{font-size:80px}#play{margin-top:10px}@media(min-width:760px){.vid #play{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:center}}.stage:fullscreen{overflow:auto;background:var(--bg)}.stage:fullscreen .wrap{max-width:min(1600px,calc((100vh - 190px)*16/9 + 300px))}
 </style></head><body>
 <style>
 .stage{position:relative;overflow:hidden;color:var(--on);text-align:center;padding:14px 0 26px}
@@ -31,7 +31,7 @@ header h1{font-size:34px}#net{font-size:14px;font-weight:700;background:#1c0b10;
 </style>
 <section class="stage"><div class="wrap">
 <header><h1>منو أول؟</h1><span id="net">جاري الاتصال</span></header>
-<div id="play"><div id="tv" hidden><div class="scr"><div id="yt"></div></div><button id="tap" class="y" hidden>اضغط حتى يشتغل الفيديو</button><p id="vnote"></p><div id="ctl" hidden><div class="row"><button id="pp" class="y g">تشغيل</button><button dir="ltr" data-j="-10" aria-label="رجّع 10 ثواني">−10</button><button dir="ltr" data-j="-5" aria-label="رجّع 5 ثواني">−5</button><button dir="ltr" data-j="5" aria-label="قدّم 5 ثواني">+5</button><button dir="ltr" data-j="10" aria-label="قدّم 10 ثواني">+10</button></div><input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="موضع الفيديو" dir="ltr"></div><div class="mini"><span id="tm" dir="ltr">0:00</span><label>صوتي <input id="vol" type="range" min="0" max="100" aria-label="مستوى الصوت عندي" dir="ltr"></label><button id="full">شاشة كاملة</button></div></div><div id="side"><div id="say" class="big" aria-live="assertive">اكتب اسمك وادخل</div><p id="sub"></p>
+<div id="play"><div id="tv" hidden><div class="scr"><div id="yt"></div></div><p id="adtip">إذا طلع إعلان، اضغط Skip على الفيديو نفسه</p><button id="tap" class="y" hidden>اضغط حتى يشتغل الفيديو</button><p id="vnote"></p><div id="ctl" hidden><div class="row"><button id="pp" class="y g">تشغيل</button><button dir="ltr" data-j="-10" aria-label="رجّع 10 ثواني">−10</button><button dir="ltr" data-j="-5" aria-label="رجّع 5 ثواني">−5</button><button dir="ltr" data-j="5" aria-label="قدّم 5 ثواني">+5</button><button dir="ltr" data-j="10" aria-label="قدّم 10 ثواني">+10</button></div><input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="موضع الفيديو" dir="ltr"></div><div class="mini"><span id="tm" dir="ltr">0:00</span><label>صوتي <input id="vol" type="range" min="0" max="100" aria-label="مستوى الصوت عندي" dir="ltr"></label><button id="full">شاشة كاملة</button></div></div><div id="side"><div id="say" class="big" aria-live="assertive">اكتب اسمك وادخل</div><p id="sub"></p>
 <form id="join"><input id="nick" maxlength="14" placeholder="اسمك" aria-label="اسمك" autocomplete="off"><input id="code" maxlength="5" placeholder="كود الغرفة" aria-label="كود الغرفة" autocomplete="off" autocapitalize="off" dir="ltr"><button class="y" id="go">ادخل الغرفة</button><button type="button" id="new">سوي غرفة جديدة</button></form>
 <div id="room" hidden><span>الغرفة <b id="rc" dir="ltr"></b></span><button id="copy">انسخ الدعوة</button></div>
 <button id="buzz" hidden>جاوبت!</button>
@@ -160,32 +160,37 @@ function party(n){if(calm)return;const v=el('canvas');v.style.cssText='position:
 function check(){if(!lead())return;const ps=S.players.filter(p=>p.i[0]!=='_'),off=ps.filter(p=>p.i!==me&&Date.now()-(seen[p.i]||0)>16000),no=ps.filter(p=>!p.r);
   let t='متصلين '+(ps.length-off.length)+' من '+ps.length;if(Y.id)t+='. الفيديو جاهز عند '+ps.filter(p=>!off.includes(p)&&(p.i===me?vready():vok[p.i])===Y.id).length+' من '+(ps.length-off.length);if(off.length)t+='، طالع: '+off.map(p=>p.n).join('، ');if(S.ask&&!S.on)t+=no.length?'. جاهزين '+(ps.length-no.length)+'، ننتظر: '+no.map(p=>p.n).join('، '):'. الكل جاهز، ابدأ!';if($('chk').textContent!==t)$('chk').textContent=t}
 function tick(){const c=cur(),n=c&&S.secs?Math.max(0,Math.ceil((ends?ends-Date.now():S.left||S.secs*1000)/1000)):null;$('buzz').classList.toggle('num',n!==null);const t=n===null?(S.ask&&!S.on?(P(me)?.r?'تمام':'جاهز!'):S.pause&&S.on?'موقوف':S.on&&!sentNow()?'اضغط!':S.on?'انضغط':'انتظر'):String(n);if($('buzz').textContent!==t)$('buzz').textContent=t}
-let Y={id:'',on:false,t:0,at:0,r:1,n:0,h:'',r0:0,auto:false},yt=null,ytOk=false,cued='',stuck=0,sought=0,drag=false,lastPlay=0,vok={},nudge=1;
-const vst=()=>{try{return yt.getPlayerState()}catch{return-9}},vpos=()=>{try{return ytOk&&cued===Y.id&&vst()!==5?yt.getCurrentTime()||0:Y.t}catch{return Y.t}},vready=()=>Y.id&&cued===Y.id&&[1,2,3,5].includes(vst())?Y.id:'';
+let Y={id:'',on:false,t:0,at:0,r:1,n:0,h:'',r0:0,auto:false,f:false},yt=null,cmd=0,aim=null,ytOk=false,cued='',stuck=0,sought=0,drag=false,lastPlay=0,vok={},nudge=1;
+const vst=()=>{try{return yt.getPlayerState()}catch{return-9}},vpos=()=>{if(aim){if(Date.now()-aim.at<4000&&vst()!==1)return aim.t;if(Date.now()-aim.at<700)return aim.t;aim=null}try{return ytOk&&cued===Y.id&&vst()!==5?yt.getCurrentTime()||0:Y.t}catch{return Y.t}},vready=()=>Y.id&&cued===Y.id&&[1,2,3,5].includes(vst())?Y.id:'';
 const mmss=x=>{x=Math.max(0,Math.floor(x));return(x>=3600?Math.floor(x/3600)+':'+String(Math.floor(x/60)%60).padStart(2,'0'):Math.floor(x/60))+':'+String(x%60).padStart(2,'0')};
-function ysend(t=vpos()){if(lead()&&Y.id)pub('y',{h:me,n:Date.now(),id:Y.id,on:Y.on&&vst()===1,t:Math.round(t*1000)/1000,r:1})}
-function vplay(on){if(!Y.id||!lead())return;Y.on=on;Y.auto=false;try{on?yt.playVideo():yt.pauseVideo()}catch{}stuck=0;ysend();draw()}
-function vseek(t){if(!Y.id||!lead())return;t=Math.max(0,t);Y.t=t;try{if(vst()===5)yt.cueVideoById({videoId:Y.id,startSeconds:t});else yt.seekTo(t,true)}catch{}ysend(t)}
-function turnVideo(has){if(!lead()||!Y.id)return;if(has&&S.av&&Y.on){vplay(false);Y.auto=true}else if(!has&&Y.auto)vplay(true)}
+function ysend(t=vpos()){if(lead()&&Y.id)pub('y',{h:me,n:Date.now(),id:Y.id,on:Y.on&&vst()===1,f:Y.f,t:Math.round(t*1000)/1000,r:1})}
+function review(){if(cur()&&!S.pause&&S.secs){S.left=ends?Math.max(1000,ends-Date.now()):0;S.pause=true;save()}}
+function vplay(on){if(!Y.id||!lead())return;Y.on=on;Y.auto=false;if(on&&cur()){Y.f=true;review()}cmd=Date.now();lastPlay=0;try{on?yt.playVideo():yt.pauseVideo()}catch{}stuck=0;ysend();draw()}
+function vseek(t){if(!Y.id||!lead())return;review();t=Math.max(0,t);const du=yt?.getDuration?.()||0;if(du)t=Math.min(t,du-1);Y.t=t;aim={t,at:Date.now()};cmd=Date.now();try{if(vst()===5)yt.cueVideoById({videoId:Y.id,startSeconds:t});else yt.seekTo(t,true)}catch{}ysend(t)}
+function turnVideo(has){Y.f=false;if(!lead()||!Y.id)return;if(has&&S.av&&Y.on){vplay(false);Y.auto=true}else if(!has&&Y.auto)vplay(true)}
 function tune(d){if(lead()||!d||d.h!==S.h||!/^[\w-]{11}$/.test(d.id||'')||!Number.isFinite(d.t)||!Number.isFinite(d.n)||(d.h===Y.h&&d.n<=Y.n))return;
-  const redraw=d.id!==Y.id;Y={...Y,id:d.id,on:!!d.on,t:Math.max(0,d.t),at:Date.now(),n:d.n,h:d.h,auto:false};if(redraw)draw();tick2()}
+  const redraw=d.id!==Y.id;Y={...Y,id:d.id,on:!!d.on,t:Math.max(0,d.t),at:Date.now(),n:d.n,h:d.h,auto:false,f:!!d.f};if(redraw)draw();tick2()}
 function vload(){if(yt||vload.on)return;vload.on=true;const s=el('script');s.src=window.YTAPI||'https://www.youtube.com/iframe_api';s.onerror=()=>{vload.on=false;$('vmsg').textContent='يوتيوب ما يفتح على هالشبكة.'};
   window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{controls:0,disablekb:1,playsinline:1,rel:0,fs:0,iv_load_policy:3,origin:location.origin},events:{
     onReady:()=>{ytOk=true;try{yt.setVolume(+$('vol').value)}catch{}tick2()},
-    onStateChange:e=>{if(e.data===5)hi();if(!lead())return;if(e.data===0){Y.on=false;draw()}ysend()},
+    onStateChange:e=>{if(e.data===5)hi();if(!lead())return;if(e.data===0){Y.on=false;draw()}
+      // الحكم ضغط على الفيديو نفسه
+      if(e.data===1&&!Y.on&&Date.now()-cmd>900)return vplay(true);
+      if(e.data===2&&Y.on)setTimeout(()=>{if(lead()&&Y.on&&vst()===2&&Date.now()-cmd>900)vplay(false)},350);
+      ysend()},
     onError:e=>{const m=[101,150].includes(e.data)?'صاحب الفيديو مانع تشغيله خارج يوتيوب. اختار فيديو ثاني.':'الفيديو ما اشتغل. تأكد من الرابط.';$('vmsg').textContent=$('vnote').textContent=m}}})};document.head.append(s)}
 function tick2(){
   if(!Y.id)return;if(!ytOk)return vload();
   if(cued!==Y.id){cued=Y.id;stuck=0;nudge=1;$('vnote').textContent='';yt.cueVideoById({videoId:Y.id,startSeconds:Y.t});return}
-  const L=lead(),now=Date.now(),s=vst(),want=Y.on&&!(S.av&&cur()),p=vpos(),dur=yt.getDuration?.()||0;
+  const L=lead(),now=Date.now(),s=vst(),want=Y.on&&!(S.av&&cur()&&!Y.f),p=vpos(),dur=yt.getDuration?.()||0;
   if(!drag){$('seek').max=Math.max(1,Math.floor(dur));$('seek').value=p;$('tm').textContent=mmss(p)+' / '+mmss(dur)}
   if(want){
     const tg=L?p:Y.t+(now-Y.at)/1000+.12;if(!L&&dur&&tg>=dur-.5)return;
     if(s===1){stuck=0;$('tap').hidden=true;$('tv').classList.remove('free');
       if(!L){const d=tg-p,a=Math.abs(d);if(a>1.2){if(now-sought>2500){sought=now;yt.seekTo(tg+.15,true)}}else{const k=a>.25?(d>0?1.25:.75):a<.08?1:nudge;if(k!==nudge){nudge=k;yt.setPlaybackRate(k)}}}
-    }else if(s!==3){if(now-lastPlay>1500||!stuck){lastPlay=now;yt.playVideo()}stuck=stuck||now;if(now-stuck>2500)$('tap').hidden=false}
+    }else if(s!==3&&!(L&&s===2&&now-cmd>900)){if(now-lastPlay>1500||!stuck){lastPlay=now;yt.playVideo()}stuck=stuck||now;if(now-stuck>2500)$('tap').hidden=false}
   }else{stuck=0;$('tap').hidden=true;if(nudge!==1){nudge=1;yt.setPlaybackRate(1)}
-    if(s===1)yt.pauseVideo();else if(!L&&!Y.on&&s===2&&Math.abs(p-Y.t)>.3&&now-sought>1500){sought=now;yt.seekTo(Y.t,true)}}
+    if(s===1&&(!L||now-cmd<900||(S.av&&cur()&&!Y.f)))yt.pauseVideo();else if(!L&&!Y.on&&s===2&&Math.abs(p-Y.t)>.3&&now-sought>1500){sought=now;yt.seekTo(Y.t,true)}}
 }
 const sentNow=()=>sent===S.k||S.order.some(o=>o.i===me);
 setInterval(()=>{if(!room)return;tick();check();if(lead()&&!S.pause&&ends&&cur()&&Date.now()>ends+150)wrong()},100);
@@ -250,12 +255,14 @@ $('zero').onclick=()=>{const z=$('zero'),t='لعبة جديدة، صفّر ال�
 $('load').onsubmit=e=>{e.preventDefault();if(!lead())return;const v=$('url').value.trim(),m=v.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/)||v.match(/^([\w-]{11})$/);
   if(!m){$('vmsg').textContent='الرابط مو من يوتيوب. انسخه من زر المشاركة.';return}
   const t=v.match(/[?&](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(\d+)?/),at=t?(+t[1]||0)*3600+(+t[2]||0)*60+(+t[3]||0):0;
-  $('vmsg').textContent='';Y={id:m[1],on:false,t:at,at:Date.now(),r:1,n:0,h:me,r0:at,auto:false};$('url').value='';$('url').blur();ls.set('ma-y-'+room,Y.id);tick2();draw();ysend(at)};
+  $('vmsg').textContent='';aim=null;cued='';Y={id:m[1],on:false,t:at,at:Date.now(),r:1,n:0,h:me,r0:at,auto:false,f:false};$('url').value='';$('url').blur();ls.set('ma-y-'+room,Y.id);tick2();draw();ysend(at)};
 $('pp').onclick=()=>{if(lead())vplay(!Y.on);$('pp').blur()};
 document.querySelectorAll('#ctl [data-j]').forEach(b=>b.onclick=()=>{if(lead())vseek(vpos()+ +b.dataset.j);b.blur()});
 $('seek').oninput=()=>{drag=true;$('tm').textContent=mmss(+$('seek').value)};$('seek').onchange=()=>{drag=false;if(lead())vseek(+$('seek').value);$('seek').blur()};
 $('vol').oninput=e=>{const v=+e.target.value;ls.set('ma-vol',v);try{yt.unMute();yt.setVolume(v)}catch{}};$('vol').value=ls.get('ma-vol')??70;
 $('tap').onclick=()=>{try{yt.unMute();yt.playVideo()}catch{}$('tv').classList.add('free')};
+addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName==='IFRAME'){document.activeElement.blur();window.focus()}},400));
+addEventListener('keydown',e=>{if(!lead()||!Y.id||/INPUT|SELECT/.test(e.target.tagName))return;const j={ArrowRight:5,ArrowLeft:-5}[e.key];if(j){e.preventDefault();vseek(vpos()+j)}});
 const fsb=$('full'),stg=document.querySelector('.stage');fsb.hidden=!stg.requestFullscreen;fsb.onclick=()=>{document.fullscreenElement?document.exitFullscreen():stg.requestFullscreen().catch(()=>{});fsb.blur()};
 setInterval(tick2,300);setInterval(()=>{if(lead()&&Y.id)ysend()},2000);
 net();draw();

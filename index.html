@@ -16,7 +16,7 @@ button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;curs
 .y{background:var(--hit);color:#1c0b10}[hidden]{display:none!important}
 .wrap{max-width:760px;margin:auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}
+body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}[type=range]{padding:0;border:0;background:none;accent-color:#ffdf3d;min-height:34px;width:100%}#tv{text-align:start}.scr{aspect-ratio:16/9;background:#000;border:5px solid #1c0b10;border-radius:14px;overflow:hidden}.scr iframe{display:block;width:100%;height:100%;pointer-events:none}.free .scr iframe{pointer-events:auto}#tap{width:100%;margin-top:8px}#vnote:empty{display:none}#vnote{font-weight:700;margin:8px 0}#ctl{margin-top:10px}#ctl .row{margin:0;flex-wrap:nowrap;gap:6px}#ctl button{padding:8px 10px}#ctl .g{flex:1 1 70px}.mini{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700}.mini label{flex:1}.mini button{min-height:40px;padding:4px 10px;font-size:14px}.vid .stage .wrap{max-width:1240px}.vid .stage{padding-bottom:18px}.vid #say{font-size:clamp(28px,7vw,42px)}.vid #sub{margin-bottom:10px}.vid #buzz{width:min(44vw,220px);font-size:clamp(30px,8vw,44px);margin-top:10px}.vid #buzz.num{font-size:80px}#play{margin-top:10px}@media(min-width:760px){.vid #play{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:center}}.stage:fullscreen{overflow:auto;background:var(--bg)}.stage:fullscreen .wrap{max-width:min(1600px,calc((100vh - 190px)*16/9 + 300px))}
 </style></head><body>
 <style>
 .stage{position:relative;overflow:hidden;color:var(--on);text-align:center;padding:14px 0 26px}
@@ -31,10 +31,11 @@ header h1{font-size:34px}#net{font-size:14px;font-weight:700;background:#1c0b10;
 </style>
 <section class="stage"><div class="wrap">
 <header><h1>منو أول؟</h1><span id="net">جاري الاتصال</span></header>
-<div id="say" class="big" aria-live="assertive">اكتب اسمك وادخل</div><p id="sub"></p>
+<div id="play"><div id="tv" hidden><div class="scr"><div id="yt"></div></div><button id="tap" class="y" hidden>اضغط حتى يشتغل الفيديو</button><p id="vnote"></p><div id="ctl" hidden><div class="row"><button id="pp" class="y g">تشغيل</button><button data-j="-10" aria-label="رجّع 10 ثواني">−10</button><button data-j="-5" aria-label="رجّع 5 ثواني">−5</button><button data-j="5" aria-label="قدّم 5 ثواني">+5</button><button data-j="10" aria-label="قدّم 10 ثواني">+10</button></div><input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="موضع الفيديو" dir="ltr"></div><div class="mini"><span id="tm" dir="ltr">0:00</span><label>صوتي <input id="vol" type="range" min="0" max="100" aria-label="مستوى الصوت عندي" dir="ltr"></label><button id="full">شاشة كاملة</button></div></div><div id="side"><div id="say" class="big" aria-live="assertive">اكتب اسمك وادخل</div><p id="sub"></p>
 <form id="join"><input id="nick" maxlength="14" placeholder="اسمك" aria-label="اسمك" autocomplete="off"><input id="code" maxlength="5" placeholder="كود الغرفة" aria-label="كود الغرفة" autocomplete="off" autocapitalize="off" dir="ltr"><button class="y" id="go">ادخل الغرفة</button><button type="button" id="new">سوي غرفة جديدة</button></form>
 <div id="room" hidden><span>الغرفة <b id="rc" dir="ltr"></b></span><button id="copy">انسخ الدعوة</button></div>
 <button id="buzz" hidden>جاوبت!</button>
+</div></div>
 </div></section>
 <style>
 main{background:var(--panel);border-top:6px solid var(--line);padding:22px 0 50px;min-height:45vh}
@@ -56,7 +57,7 @@ label{display:flex;align-items:center;gap:8px;font-weight:700}input[type=checkbo
 </style>
 <main><div class="wrap">
 <div id="host" hidden>
-<h2>لوحة الحكم</h2>
+<h2>لوحة الحكم</h2><form id="load" class="row"><input id="url" class="g" placeholder="رابط فيديو يوتيوب" aria-label="رابط فيديو يوتيوب" autocomplete="off" dir="ltr"><button>حط الفيديو</button></form><p id="vmsg" role="status" style="margin:0 0 8px;font-weight:700"></p>
 <div class="row" id="pts" role="group" aria-label="نقاط السؤال"></div>
 <div class="row"><button id="ok" class="g">صح</button><button id="no" class="g">غلط</button></div>
 <div class="row"><button id="next" class="y g">الراوند الجاي</button><button id="pause" class="g">وقف</button></div><div class="row"><button id="redo" class="g">أعد الراوند</button><button id="undo" class="g">تراجع</button><button id="ask" class="g">منو جاهز؟</button></div><p id="chk" style="margin:0;font-weight:700" aria-live="polite"></p>
@@ -64,7 +65,7 @@ label{display:flex;align-items:center;gap:8px;font-weight:700}input[type=checkbo
 <div id="orderBox" hidden><h2>ترتيب الضغط</h2><ol id="order"></ol></div>
 <h2>النقاط</h2><ol id="board"></ol><p id="none">بعد محد دخل. أول لاعب يكتب اسمه يطلع هنا.</p>
 <details id="set" hidden><summary>إعدادات اللعبة</summary>
-<div class="row"><label for="secs">وقت الجواب</label><select id="secs"><option value="5">5 ثواني</option><option value="10">10 ثواني</option><option value="0">بدون وقت</option></select><label for="target">الفوز عند</label><input id="target" type="number" min="1" max="999" style="width:100px"><label><input id="pen" type="checkbox"> الغلط ينقص نقطة</label></div>
+<div class="row"><label for="secs">وقت الجواب</label><select id="secs"><option value="5">5 ثواني</option><option value="10">10 ثواني</option><option value="0">بدون وقت</option></select><label for="target">الفوز عند</label><input id="target" type="number" min="1" max="999" style="width:100px"><label><input id="pen" type="checkbox"> الغلط ينقص نقطة</label><label><input id="av" type="checkbox"> الفيديو يوقف لما أحد يضغط</label></div>
 <form class="row" id="add"><input id="man" class="g" maxlength="14" placeholder="لاعب بدون جهاز" aria-label="اسم لاعب بدون جهاز" autocomplete="off"><button>أضف</button></form>
 <div class="row"><button id="zero">لعبة جديدة، صفّر النقاط</button></div>
 </details>
@@ -97,7 +98,7 @@ const ABC='abcdefghjkmnpqrstuvwxyz23456789',rid=n=>[...crypto.getRandomValues(ne
 const BROKERS=window.BROKERS||['wss://itty.ws/c/','wss://public:public@public.cloud.shiftr.io','wss://broker.hivemq.com:8884/mqtt'];
 const VAL=[['الاسم',1],['الصوت',2],['الشعر',3],['القدم',5]];
 // الحكم وحده يكتب الحالة. e = كم مرة تبدل الحكم، v = رقم التحديث
-const fresh=()=>({e:0,v:0,h:'',k:'',q:0,on:false,win:null,pts:1,target:10,pen:false,secs:5,pause:false,left:0,z:0,ask:false,order:[],players:[]});
+const fresh=()=>({e:0,v:0,h:'',k:'',q:0,on:false,win:null,pts:1,target:10,pen:false,secs:5,pause:false,left:0,z:0,ask:false,av:true,order:[],players:[]});
 let S=fresh(),me=ss.get('ma-id');if(!/^[a-z0-9]{8}$/.test(me||'')){me=rid(8);ss.set('ma-id',me)}
 let name='',room='',cl=[],got=false,sent='',undo=[],ac=null,arm=0,turn='',rang='',lastK='',blocked=false,fx='',openAt=0,ends=0,seen={},late=false;
 $('nick').value=ls.get('ma-name')||'';
@@ -110,12 +111,12 @@ function beep(mine){try{if(mine)navigator.vibrate?.(200);if(!ac)return;const o=a
 function clean(d){
   if(!d||typeof d!=='object'||!Array.isArray(d.players)||!Array.isArray(d.order))return null;
   const n=(x,a,b,z=0)=>Number.isFinite(+x)?Math.min(b,Math.max(a,+x)):z,id=x=>typeof x==='string'&&/^[a-z0-9_]{1,12}$/.test(x)?x:'';
-  return{e:n(d.e,0,1e9),v:n(d.v,0,1e12),h:id(d.h),k:id(d.k),q:n(d.q,0,9999),on:!!d.on,win:id(d.win)||null,pts:n(d.pts,1,99,1),target:n(d.target,1,999,10),pen:!!d.pen,secs:n(d.secs,0,60,5),pause:!!d.pause,left:n(d.left,0,60000),z:n(d.z,0,1e6),ask:!!d.ask,
+  return{e:n(d.e,0,1e9),v:n(d.v,0,1e12),h:id(d.h),k:id(d.k),q:n(d.q,0,9999),on:!!d.on,win:id(d.win)||null,pts:n(d.pts,1,99,1),target:n(d.target,1,999,10),pen:!!d.pen,secs:n(d.secs,0,60,5),pause:!!d.pause,left:n(d.left,0,60000),z:n(d.z,0,1e6),ask:!!d.ask,av:d.av!==false,
     order:d.order.slice(0,24).map(o=>({i:id(o?.i),t:n(o?.t,0,1e15),bad:o?.bad?1:0})),players:d.players.slice(0,24).map(p=>({i:id(p?.i),n:String(p?.n??'').slice(0,16),s:n(p?.s,-999,9999),d:n(p?.d,-999,999),r:p?.r?1:0})).filter(p=>p.i)}
 }
 function draw(){
   const L=lead(),c=cur(),w=champ(),mine=S.order.some(o=>o.i===me),pressed=mine||(S.on&&sent===S.k),h=P(S.h);
-  const bk=c?S.k+c.i:'',key=bk+S.pause+S.z;if(key!==turn){turn=key;ends=c&&S.secs&&!S.pause?Date.now()+(S.left||S.secs*1000):0}if(bk!==rang){rang=bk;if(c)beep(c.i===me)}if(S.k!==lastK){lastK=S.k;openAt=Date.now()}
+  const bk=c?S.k+c.i:'',key=bk+S.pause+S.z;if(key!==turn){turn=key;ends=c&&S.secs&&!S.pause?Date.now()+(S.left||S.secs*1000):0}if(bk!==rang){rang=bk;if(c)beep(c.i===me);turnVideo(!!bk)}if(S.k!==lastK){lastK=S.k;openAt=Date.now()}
   let a,b='';
   if(!room){a='اكتب اسمك وادخل';b='واحد يسوي الغرفة والباقين يدخلون بالكود'}
   else if(!got){a=late?'ماكو حكم بالغرفة':'ندخل الغرفة';b=late?'تأكد من الكود، أو استلم الحكم إنت':up()?'ننتظر الحكم يجاوب':'جاري الاتصال'}
@@ -130,6 +131,7 @@ function draw(){
   $('say').textContent=a;$('sub').textContent=b;
   const f=w?'w'+w.i+w.s:S.win&&!S.on?'k'+S.k:c&&!S.pause?'t'+S.k+c.i:'';if(f&&f!==fx){fx=f;if(f[0]==='t')hit();else party(f[0]==='w'?160:70)}else if(!f&&!S.pause)fx='';
   $('join').hidden=!!room;$('room').hidden=!room;$('rc').textContent=room;
+  $('tv').hidden=!Y.id;document.body.classList.toggle('vid',!!Y.id);$('ctl').hidden=$('load').hidden=!L;$('av').checked=S.av;$('pp').textContent=Y.on?'إيقاف':'تشغيل';
   $('buzz').hidden=!room||!got;$('buzz').disabled=S.ask&&!S.on?!!P(me)?.r:!S.on||pressed||!!w||S.pause;$('buzz').classList.toggle('in',S.on&&pressed);tick();
   $('host').hidden=$('set').hidden=!L;
   $('claimBox').hidden=!room||L||(!got&&!late);$('who').textContent=h?'الحكم هسه '+h.n:'';
@@ -156,8 +158,35 @@ function party(n){if(calm)return;const v=el('canvas');v.style.cssText='position:
   const ps=Array.from({length:n},(_,i)=>({x:W/2,y:H*.35,a:(Math.random()-.5)*16,b:-6-Math.random()*11,r:Math.random()*6,s:6+Math.random()*9,c:C[i%5]}));
   (function f(t){x.clearRect(0,0,W,H);for(const p of ps){p.x+=p.a;p.y+=p.b;p.b+=.38;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}t-t0<2200?requestAnimationFrame(f):v.remove()})(t0)}
 function check(){if(!lead())return;const ps=S.players.filter(p=>p.i[0]!=='_'),off=ps.filter(p=>p.i!==me&&Date.now()-(seen[p.i]||0)>16000),no=ps.filter(p=>!p.r);
-  let t='متصلين '+(ps.length-off.length)+' من '+ps.length;if(off.length)t+='، طالع: '+off.map(p=>p.n).join('، ');if(S.ask&&!S.on)t+=no.length?'. جاهزين '+(ps.length-no.length)+'، ننتظر: '+no.map(p=>p.n).join('، '):'. الكل جاهز، ابدأ!';if($('chk').textContent!==t)$('chk').textContent=t}
+  let t='متصلين '+(ps.length-off.length)+' من '+ps.length;if(Y.id)t+='. الفيديو جاهز عند '+ps.filter(p=>!off.includes(p)&&(p.i===me?vready():vok[p.i])===Y.id).length+' من '+(ps.length-off.length);if(off.length)t+='، طالع: '+off.map(p=>p.n).join('، ');if(S.ask&&!S.on)t+=no.length?'. جاهزين '+(ps.length-no.length)+'، ننتظر: '+no.map(p=>p.n).join('، '):'. الكل جاهز، ابدأ!';if($('chk').textContent!==t)$('chk').textContent=t}
 function tick(){const c=cur(),n=c&&S.secs?Math.max(0,Math.ceil((ends?ends-Date.now():S.left||S.secs*1000)/1000)):null;$('buzz').classList.toggle('num',n!==null);const t=n===null?(S.ask&&!S.on?(P(me)?.r?'تمام':'جاهز!'):S.pause&&S.on?'موقوف':S.on&&!sentNow()?'اضغط!':S.on?'انضغط':'انتظر'):String(n);if($('buzz').textContent!==t)$('buzz').textContent=t}
+let Y={id:'',on:false,t:0,at:0,r:1,n:0,h:'',r0:0,auto:false},yt=null,ytOk=false,cued='',stuck=0,sought=0,drag=false,vok={},nudge=1;
+const vst=()=>{try{return yt.getPlayerState()}catch{return-9}},vpos=()=>{try{return ytOk&&cued===Y.id&&vst()!==5?yt.getCurrentTime()||0:Y.t}catch{return Y.t}},vready=()=>Y.id&&cued===Y.id&&[1,2,3,5].includes(vst())?Y.id:'';
+const mmss=x=>{x=Math.max(0,Math.floor(x));return(x>=3600?Math.floor(x/3600)+':'+String(Math.floor(x/60)%60).padStart(2,'0'):Math.floor(x/60))+':'+String(x%60).padStart(2,'0')};
+function ysend(t=vpos()){if(lead()&&Y.id)pub('y',{h:me,n:Date.now(),id:Y.id,on:Y.on&&vst()===1,t:Math.round(t*1000)/1000,r:1})}
+function vplay(on){if(!Y.id||!lead())return;Y.on=on;Y.auto=false;try{on?yt.playVideo():yt.pauseVideo()}catch{}stuck=0;ysend();draw()}
+function vseek(t){if(!Y.id||!lead())return;t=Math.max(0,t);Y.t=t;try{if(vst()===5)yt.cueVideoById({videoId:Y.id,startSeconds:t});else yt.seekTo(t,true)}catch{}ysend(t)}
+function turnVideo(has){if(!lead()||!Y.id)return;if(has&&S.av&&Y.on){vplay(false);Y.auto=true}else if(!has&&Y.auto)vplay(true)}
+function tune(d){if(lead()||!d||d.h!==S.h||!/^[\w-]{11}$/.test(d.id||'')||!Number.isFinite(d.t)||!Number.isFinite(d.n)||(d.h===Y.h&&d.n<=Y.n))return;
+  const redraw=d.id!==Y.id;Y={...Y,id:d.id,on:!!d.on,t:Math.max(0,d.t),at:Date.now(),n:d.n,h:d.h,auto:false};if(redraw)draw();tick2()}
+function vload(){if(yt||vload.on)return;vload.on=true;const s=el('script');s.src=window.YTAPI||'https://www.youtube.com/iframe_api';s.onerror=()=>{vload.on=false;$('vmsg').textContent='يوتيوب ما يفتح على هالشبكة.'};
+  window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{controls:0,disablekb:1,playsinline:1,rel:0,fs:0,iv_load_policy:3,origin:location.origin},events:{
+    onReady:()=>{ytOk=true;try{yt.setVolume(+$('vol').value)}catch{}tick2()},
+    onStateChange:e=>{if(e.data===5)hi();if(!lead())return;if(e.data===0){Y.on=false;draw()}ysend()},
+    onError:e=>{const m=[101,150].includes(e.data)?'صاحب الفيديو مانع تشغيله خارج يوتيوب. اختار فيديو ثاني.':'الفيديو ما اشتغل. تأكد من الرابط.';$('vmsg').textContent=$('vnote').textContent=m}}})};document.head.append(s)}
+function tick2(){
+  if(!Y.id)return;if(!ytOk)return vload();
+  if(cued!==Y.id){cued=Y.id;stuck=0;nudge=1;$('vnote').textContent='';yt.cueVideoById({videoId:Y.id,startSeconds:Y.t});return}
+  const L=lead(),now=Date.now(),s=vst(),want=Y.on&&!(S.av&&cur()),p=vpos(),dur=yt.getDuration?.()||0;
+  if(!drag){$('seek').max=Math.max(1,Math.floor(dur));$('seek').value=p;$('tm').textContent=mmss(p)+' / '+mmss(dur)}
+  if(want){
+    const tg=L?p:Y.t+(now-Y.at)/1000+.12;if(!L&&dur&&tg>=dur-.5)return;
+    if(s===1){stuck=0;$('tap').hidden=true;$('tv').classList.remove('free');
+      if(!L){const d=tg-p,a=Math.abs(d);if(a>1.2){if(now-sought>2500){sought=now;yt.seekTo(tg+.15,true)}}else{const k=a>.25?(d>0?1.25:.75):a<.08?1:nudge;if(k!==nudge){nudge=k;yt.setPlaybackRate(k)}}}
+    }else if(s!==3){yt.playVideo();stuck=stuck||now;if(now-stuck>2500)$('tap').hidden=false}
+  }else{stuck=0;$('tap').hidden=true;if(nudge!==1){nudge=1;yt.setPlaybackRate(1)}
+    if(s===1)yt.pauseVideo();else if(!L&&!Y.on&&s===2&&Math.abs(p-Y.t)>.3&&now-sought>1500){sought=now;yt.seekTo(Y.t,true)}}
+}
 const sentNow=()=>sent===S.k||S.order.some(o=>o.i===me);
 setInterval(()=>{if(!room)return;tick();check();if(lead()&&!S.pause&&ends&&cur()&&Date.now()>ends+150)wrong()},100);
 
@@ -166,11 +195,11 @@ function act(f){if(!lead())return;undo.push(cp(S));if(undo.length>30)undo.shift(
 function press(i){if(S.on&&P(i)&&!S.order.some(o=>o.i===i))S.order.push({i,t:Date.now(),bad:0})}
 function wrong(){const c=cur();if(c)act(()=>{const o=S.order.find(o=>!o.bad);o.bad=1;S.left=0;S.pause=false;if(S.pen){P(o.i).s--;P(o.i).d--}})}
 function take(raw){const d=clean(raw);if(!d||!d.h)return;if(got&&(d.e<S.e||(d.e===S.e&&(d.v<=S.v||S.h===me))))return;const was=lead();S=d;got=true;if(was&&!lead())undo=[];if(!P(me))hi();draw()}
-function hi(){if(room)pub('p',{t:'hi',i:me,n:name})}
+function hi(){if(room)pub('p',{t:'hi',i:me,n:name,y:vready()})}
 function heard(m){
   if(!lead()||!m||!/^[a-z0-9]{8}$/.test(m.i||''))return;
   if(m.t==='hi'&&typeof m.n==='string'){
-    const back=Date.now()-(seen[m.i]||0)>16000;seen[m.i]=Date.now();
+    const back=Date.now()-(seen[m.i]||0)>16000;seen[m.i]=Date.now();vok[m.i]=m.y;
     if(P(m.i)){if(back)pub('s',S);return}
     let n=m.n.trim().slice(0,14)||'لاعب';const old=S.players.find(p=>p.n===n);
     if(old&&old.i!==me&&old.i[0]!=='_'&&Date.now()-(seen[old.i]||0)>16000){S.order.forEach(o=>{if(o.i===old.i)o.i=m.i});if(S.win===old.i)S.win=m.i;old.i=m.i;return save()}
@@ -186,7 +215,7 @@ function open(code,make){
   let old=null;try{old=clean(JSON.parse(ls.get('ma-s-'+room)))}catch{}
   if(make){S.h=me;S.e=1;got=true;S.players.push({i:me,n:name,s:0,d:0,r:0})}else if(old&&old.h===me){S=old;got=true}
   // كل لاعب يتصل بكل الشبكات سوة، فإذا وحدة انسدت الباقي يكفي
-  const ready=()=>{hi();if(lead())pub('s',S);net();draw()},msg=(t,x)=>{let d;try{if(x.length>8000)return;d=JSON.parse(x)}catch{return}t==='s'?take(d):heard(d);net()};
+  const ready=()=>{hi();if(lead())pub('s',S);net();draw()},msg=(t,x)=>{let d;try{if(x.length>8000)return;d=JSON.parse(x)}catch{return}t==='s'?take(d):t==='y'?tune(d):heard(d);net()};
   cl=BROKERS.map(u=>{
     if(/\/c\/$/.test(u)){const c={connected:false,publish:(t,x)=>{try{w.send(JSON.stringify({c:t.at(-1),x}))}catch{}}};let w;
       const go=()=>{w=new WebSocket(u+'minu-awal-1-'+room+'?echo=true');w.onopen=()=>{c.connected=true;ready()};w.onclose=()=>{c.connected=false;net();setTimeout(go,2000)};w.onmessage=e=>{let m;try{m=JSON.parse(e.data).message}catch{}if(m&&typeof m.x==='string')msg(m.c,m.x)}};go();return c}
@@ -200,7 +229,7 @@ const sound=()=>{try{ac=ac||new AudioContext();ac.resume()}catch{}};addEventList
 $('join').onsubmit=e=>{e.preventDefault();const c=$('code').value.trim().toLowerCase();if(/^[a-z0-9]{5}$/.test(c))open(c,false);else{$('code').focus();$('sub').textContent='الكود 5 حروف وأرقام، خذه من صاحب الغرفة'}};
 $('new').onclick=()=>open(rid(5),true);
 $('copy').onclick=async()=>{const web=/^https?:/.test(location.protocol),t=web?location.href:'كود الغرفة: '+room;let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false}$('copy').textContent=ok?'انسخت':'انسخ الكود بيدك';setTimeout(()=>$('copy').textContent='انسخ الدعوة',2000)};
-$('claim').onclick=()=>{if(!P(me))S.players.push({i:me,n:name,s:0,d:0,r:0});S.e++;S.h=me;got=true;undo=[];S.players.forEach(p=>seen[p.i]=Date.now());save();net()};
+$('claim').onclick=()=>{Y.r0=vpos();if(!P(me))S.players.push({i:me,n:name,s:0,d:0,r:0});S.e++;S.h=me;got=true;undo=[];S.players.forEach(p=>seen[p.i]=Date.now());save();net()};
 $('pts').innerHTML=VAL.map(([t,v])=>`<button data-v="${v}">${t}<b>${v}</b></button>`).join('');
 $('pts').onclick=e=>{const b=e.target.closest('button');if(b)act(()=>S.pts=+b.dataset.v)};
 $('buzz').onpointerdown=buzz;$('buzz').onclick=buzz;
@@ -208,16 +237,27 @@ addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT|SUMMARY/.test
 $('ok').onclick=()=>{if(cur())act(()=>{const c=cur();P(c.i).s+=S.pts;P(c.i).d+=S.pts;S.win=c.i;S.on=false;S.pause=false;S.left=0});$('ok').blur()};
 $('no').onclick=()=>{wrong();$('no').blur()};
 const begin=()=>{S.k=rid(8);S.on=true;S.win=null;S.order=[];S.pause=S.ask=false;S.left=0;S.players.forEach(p=>p.d=0)};
-$('next').onclick=()=>{act(()=>{S.q++;begin()});$('next').blur()};
-$('redo').onclick=()=>{act(()=>{S.players.forEach(p=>p.s-=p.d||0);begin()});$('redo').blur()};
-$('pause').onclick=()=>{if(lead()&&S.on){if(S.pause){S.pause=false;S.z++}else{S.left=cur()&&ends?Math.max(1000,ends-Date.now()):0;S.pause=true}save()}$('pause').blur()};
+$('next').onclick=()=>{act(()=>{S.q++;begin()});if(Y.id){Y.r0=vpos();vplay(true)}$('next').blur()};
+$('redo').onclick=()=>{act(()=>{S.players.forEach(p=>p.s-=p.d||0);begin()});if(Y.id){vseek(Y.r0||0);vplay(true)}$('redo').blur()};
+$('pause').onclick=()=>{if(lead()&&S.on){if(S.pause){S.pause=false;S.z++;if(!cur())vplay(true)}else{vplay(false);S.left=cur()&&ends?Math.max(1000,ends-Date.now()):0;S.pause=true}save()}$('pause').blur()};
 $('ask').onclick=()=>{if(lead()&&!S.on){S.ask=true;S.players.forEach(p=>p.r=0);save()}$('ask').blur()};
 $('undo').onclick=()=>{if(!undo.length||!lead())return;const v=S.v,now=S.players;S=undo.pop();S.v=v;S.ask=false;S.left=0;S.z++;S.pause=S.on;now.forEach(p=>{if(!P(p.i)&&seen[p.i])S.players.push({...p})});turn='';save()};
 $('target').onchange=e=>act(()=>S.target=Math.min(999,Math.max(1,Math.round(+e.target.value)||10)));
-$('pen').onchange=e=>{const c=e.target.checked;act(()=>S.pen=c)};$('secs').onchange=e=>{const c=+e.target.value;act(()=>S.secs=c)};
+$('av').onchange=e=>{const c=e.target.checked;act(()=>S.av=c)};$('pen').onchange=e=>{const c=e.target.checked;act(()=>S.pen=c)};$('secs').onchange=e=>{const c=+e.target.value;act(()=>S.secs=c)};
 $('add').onsubmit=e=>{e.preventDefault();const n=$('man').value.trim();if(n&&S.players.length<24){$('man').value='';act(()=>S.players.push({i:'_'+rid(7),n,s:0,d:0,r:0}))}};
 $('zero').onclick=()=>{const z=$('zero'),t='لعبة جديدة، صفّر النقاط';if(!arm){z.textContent='متأكد؟ اضغط مرة ثانية';arm=setTimeout(()=>{arm=0;z.textContent=t},4000);return}clearTimeout(arm);arm=0;z.textContent=t;act(()=>{S.players.forEach(p=>p.s=p.d=0);S.q=0;S.on=S.pause=S.ask=false;S.left=0;S.win=null;S.order=[]})};
+// ---- الفيديو: الحكم يرسل الموضع، وكل جهاز يلحگه وحده ----
+$('load').onsubmit=e=>{e.preventDefault();if(!lead())return;const v=$('url').value.trim(),m=v.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/)||v.match(/^([\w-]{11})$/);
+  if(!m){$('vmsg').textContent='الرابط مو من يوتيوب. انسخه من زر المشاركة.';return}
+  const t=v.match(/[?&](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(\d+)?/),at=t?(+t[1]||0)*3600+(+t[2]||0)*60+(+t[3]||0):0;
+  $('vmsg').textContent='';Y={id:m[1],on:false,t:at,at:Date.now(),r:1,n:0,h:me,r0:at,auto:false};$('url').value='';$('url').blur();ls.set('ma-y-'+room,Y.id);tick2();draw();ysend(at)};
+$('pp').onclick=()=>{if(lead())vplay(!Y.on);$('pp').blur()};
+document.querySelectorAll('#ctl [data-j]').forEach(b=>b.onclick=()=>{if(lead())vseek(vpos()+ +b.dataset.j);b.blur()});
+$('seek').oninput=()=>{drag=true;$('tm').textContent=mmss(+$('seek').value)};$('seek').onchange=()=>{drag=false;if(lead())vseek(+$('seek').value);$('seek').blur()};
+$('vol').oninput=e=>{const v=+e.target.value;ls.set('ma-vol',v);try{yt.unMute();yt.setVolume(v)}catch{}};$('vol').value=ls.get('ma-vol')??70;
+$('tap').onclick=()=>{try{yt.unMute();yt.playVideo()}catch{}$('tv').classList.add('free')};
+const fsb=$('full'),stg=document.querySelector('.stage');fsb.hidden=!stg.requestFullscreen;fsb.onclick=()=>{document.fullscreenElement?document.exitFullscreen():stg.requestFullscreen().catch(()=>{});fsb.blur()};
+setInterval(tick2,300);setInterval(()=>{if(lead()&&Y.id)ysend()},2000);
 net();draw();
 }
-
 </script></body></html>

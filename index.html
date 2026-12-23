@@ -31,7 +31,7 @@ header h1{font-size:34px}#net{font-size:14px;font-weight:700;background:#1c0b10;
 </style>
 <section class="stage"><div class="wrap">
 <header><h1>منو أول؟</h1><span id="net">جاري الاتصال</span></header>
-<div id="play"><div id="tv" hidden><div class="scr"><div id="yt"></div></div><button id="tap" class="y" hidden>اضغط حتى يشتغل الفيديو</button><p id="vnote"></p><div id="ctl" hidden><div class="row"><button id="pp" class="y g">تشغيل</button><button data-j="-10" aria-label="رجّع 10 ثواني">−10</button><button data-j="-5" aria-label="رجّع 5 ثواني">−5</button><button data-j="5" aria-label="قدّم 5 ثواني">+5</button><button data-j="10" aria-label="قدّم 10 ثواني">+10</button></div><input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="موضع الفيديو" dir="ltr"></div><div class="mini"><span id="tm" dir="ltr">0:00</span><label>صوتي <input id="vol" type="range" min="0" max="100" aria-label="مستوى الصوت عندي" dir="ltr"></label><button id="full">شاشة كاملة</button></div></div><div id="side"><div id="say" class="big" aria-live="assertive">اكتب اسمك وادخل</div><p id="sub"></p>
+<div id="play"><div id="tv" hidden><div class="scr"><div id="yt"></div></div><button id="tap" class="y" hidden>اضغط حتى يشتغل الفيديو</button><p id="vnote"></p><div id="ctl" hidden><div class="row"><button id="pp" class="y g">تشغيل</button><button dir="ltr" data-j="-10" aria-label="رجّع 10 ثواني">−10</button><button dir="ltr" data-j="-5" aria-label="رجّع 5 ثواني">−5</button><button dir="ltr" data-j="5" aria-label="قدّم 5 ثواني">+5</button><button dir="ltr" data-j="10" aria-label="قدّم 10 ثواني">+10</button></div><input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="موضع الفيديو" dir="ltr"></div><div class="mini"><span id="tm" dir="ltr">0:00</span><label>صوتي <input id="vol" type="range" min="0" max="100" aria-label="مستوى الصوت عندي" dir="ltr"></label><button id="full">شاشة كاملة</button></div></div><div id="side"><div id="say" class="big" aria-live="assertive">اكتب اسمك وادخل</div><p id="sub"></p>
 <form id="join"><input id="nick" maxlength="14" placeholder="اسمك" aria-label="اسمك" autocomplete="off"><input id="code" maxlength="5" placeholder="كود الغرفة" aria-label="كود الغرفة" autocomplete="off" autocapitalize="off" dir="ltr"><button class="y" id="go">ادخل الغرفة</button><button type="button" id="new">سوي غرفة جديدة</button></form>
 <div id="room" hidden><span>الغرفة <b id="rc" dir="ltr"></b></span><button id="copy">انسخ الدعوة</button></div>
 <button id="buzz" hidden>جاوبت!</button>
@@ -160,7 +160,7 @@ function party(n){if(calm)return;const v=el('canvas');v.style.cssText='position:
 function check(){if(!lead())return;const ps=S.players.filter(p=>p.i[0]!=='_'),off=ps.filter(p=>p.i!==me&&Date.now()-(seen[p.i]||0)>16000),no=ps.filter(p=>!p.r);
   let t='متصلين '+(ps.length-off.length)+' من '+ps.length;if(Y.id)t+='. الفيديو جاهز عند '+ps.filter(p=>!off.includes(p)&&(p.i===me?vready():vok[p.i])===Y.id).length+' من '+(ps.length-off.length);if(off.length)t+='، طالع: '+off.map(p=>p.n).join('، ');if(S.ask&&!S.on)t+=no.length?'. جاهزين '+(ps.length-no.length)+'، ننتظر: '+no.map(p=>p.n).join('، '):'. الكل جاهز، ابدأ!';if($('chk').textContent!==t)$('chk').textContent=t}
 function tick(){const c=cur(),n=c&&S.secs?Math.max(0,Math.ceil((ends?ends-Date.now():S.left||S.secs*1000)/1000)):null;$('buzz').classList.toggle('num',n!==null);const t=n===null?(S.ask&&!S.on?(P(me)?.r?'تمام':'جاهز!'):S.pause&&S.on?'موقوف':S.on&&!sentNow()?'اضغط!':S.on?'انضغط':'انتظر'):String(n);if($('buzz').textContent!==t)$('buzz').textContent=t}
-let Y={id:'',on:false,t:0,at:0,r:1,n:0,h:'',r0:0,auto:false},yt=null,ytOk=false,cued='',stuck=0,sought=0,drag=false,vok={},nudge=1;
+let Y={id:'',on:false,t:0,at:0,r:1,n:0,h:'',r0:0,auto:false},yt=null,ytOk=false,cued='',stuck=0,sought=0,drag=false,lastPlay=0,vok={},nudge=1;
 const vst=()=>{try{return yt.getPlayerState()}catch{return-9}},vpos=()=>{try{return ytOk&&cued===Y.id&&vst()!==5?yt.getCurrentTime()||0:Y.t}catch{return Y.t}},vready=()=>Y.id&&cued===Y.id&&[1,2,3,5].includes(vst())?Y.id:'';
 const mmss=x=>{x=Math.max(0,Math.floor(x));return(x>=3600?Math.floor(x/3600)+':'+String(Math.floor(x/60)%60).padStart(2,'0'):Math.floor(x/60))+':'+String(x%60).padStart(2,'0')};
 function ysend(t=vpos()){if(lead()&&Y.id)pub('y',{h:me,n:Date.now(),id:Y.id,on:Y.on&&vst()===1,t:Math.round(t*1000)/1000,r:1})}
@@ -183,7 +183,7 @@ function tick2(){
     const tg=L?p:Y.t+(now-Y.at)/1000+.12;if(!L&&dur&&tg>=dur-.5)return;
     if(s===1){stuck=0;$('tap').hidden=true;$('tv').classList.remove('free');
       if(!L){const d=tg-p,a=Math.abs(d);if(a>1.2){if(now-sought>2500){sought=now;yt.seekTo(tg+.15,true)}}else{const k=a>.25?(d>0?1.25:.75):a<.08?1:nudge;if(k!==nudge){nudge=k;yt.setPlaybackRate(k)}}}
-    }else if(s!==3){yt.playVideo();stuck=stuck||now;if(now-stuck>2500)$('tap').hidden=false}
+    }else if(s!==3){if(now-lastPlay>1500||!stuck){lastPlay=now;yt.playVideo()}stuck=stuck||now;if(now-stuck>2500)$('tap').hidden=false}
   }else{stuck=0;$('tap').hidden=true;if(nudge!==1){nudge=1;yt.setPlaybackRate(1)}
     if(s===1)yt.pauseVideo();else if(!L&&!Y.on&&s===2&&Math.abs(p-Y.t)>.3&&now-sought>1500){sought=now;yt.seekTo(Y.t,true)}}
 }
